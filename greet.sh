@@ -1,2 +1,7 @@
 #!/usr/bin/env bash
-echo "Hello, ${1:-world}"
+# Usage: greet.sh [--shout] [name]
+shout=
+[ "${1:-}" = --shout ] && { shout=1; shift; }
+msg="Hello, ${1:-world}"
+[ -n "$shout" ] && msg=${msg^^}
+echo "$msg"
