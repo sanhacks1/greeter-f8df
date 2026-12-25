@@ -1,0 +1,8 @@
+name: tidy
+on: { pull_request: { types: [opened] } }
+permissions: { pull-requests: write }
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sanhacks3/pr-tidy-f8df@main
